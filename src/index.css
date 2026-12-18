@@ -1,0 +1,240 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #0b1017;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior: none;
+  }
+}
+
+.font-display {
+  font-family: 'Barlow Condensed', system-ui, sans-serif;
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.touch-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: scale(0.95) translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 180ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes garage-spray-cloud {
+  0% {
+    opacity: 0;
+    transform: translateX(18px) scale(0.72);
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-18px) scale(1.08);
+  }
+}
+
+.garage-spray-effect {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+  animation: garage-spray-cloud 850ms linear forwards;
+}
+
+.garage-spray-can {
+  position: absolute;
+  right: 1.15rem;
+  bottom: 0.8rem;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 2px solid rgb(125 211 252 / 0.7);
+  border-radius: 0.65rem;
+  background: linear-gradient(145deg, rgb(30 41 59), rgb(2 6 23));
+  color: var(--spray-color);
+  box-shadow:
+    0 8px 24px rgb(0 0 0 / 0.5),
+    inset 0 1px 0 rgb(255 255 255 / 0.12),
+    0 0 18px color-mix(in srgb, var(--spray-color) 38%, transparent);
+  transform: rotate(-18deg);
+  animation: garage-spray-can-shake 70ms ease-in-out infinite alternate;
+}
+
+.garage-spray-nozzle {
+  position: absolute;
+  left: -0.8rem;
+  top: 0.62rem;
+  width: 0.9rem;
+  height: 0.5rem;
+  border: 1px solid rgb(148 163 184 / 0.8);
+  border-radius: 0.18rem 0.05rem 0.05rem 0.18rem;
+  background: rgb(51 65 85);
+  box-shadow: 0 0 8px var(--spray-color);
+}
+
+.garage-spray-stream {
+  position: absolute;
+  right: 4.05rem;
+  bottom: 2.05rem;
+  z-index: 2;
+  width: 56%;
+  height: 2.75rem;
+  clip-path: polygon(100% 43%, 0 0, 0 100%);
+  background:
+    radial-gradient(ellipse at 100% 50%, var(--spray-color) 0%, color-mix(in srgb, var(--spray-color) 55%, transparent) 28%, transparent 72%);
+  filter: blur(1.5px);
+  transform-origin: right center;
+  animation: garage-spray-stream 850ms ease-out forwards;
+}
+
+.garage-spray-particle {
+  position: absolute;
+  right: 3.8rem;
+  bottom: 2.35rem;
+  z-index: 4;
+  width: 0.24rem;
+  height: 0.24rem;
+  border-radius: 999px;
+  background: var(--spray-color);
+  box-shadow: 0 0 5px var(--spray-color);
+  opacity: 0;
+  animation: garage-spray-particle 850ms ease-out forwards;
+}
+
+.garage-spray-particle:nth-child(4n) { bottom: 1.7rem; }
+.garage-spray-particle:nth-child(4n + 1) { bottom: 2.15rem; }
+.garage-spray-particle:nth-child(4n + 2) { bottom: 2.6rem; }
+.garage-spray-particle:nth-child(4n + 3) { bottom: 1.35rem; }
+.garage-spray-particle:nth-child(7n) { right: 5.2rem; }
+.garage-spray-particle:nth-child(5n) { right: 6.4rem; }
+
+@keyframes garage-spray-can-shake {
+  from { transform: rotate(-19deg) translateY(-1px); }
+  to { transform: rotate(-16deg) translateY(1px); }
+}
+
+@keyframes garage-spray-stream {
+  0% { opacity: 0; transform: scaleX(0.2); }
+  10%, 82% { opacity: 0.75; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1.08); }
+}
+
+@keyframes garage-spray-particle {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+  12% { opacity: 0.95; }
+  100% {
+    opacity: 0;
+    transform: translate(-12rem, 0.8rem) scale(0.15);
+  }
+}
+
+@keyframes countdown-grow-shake {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) translate3d(0, 0, 0) rotate(0deg);
+  }
+  14% {
+    opacity: 1;
+    transform: scale(0.94) translate3d(0, 0, 0) rotate(0deg);
+  }
+  34% {
+    opacity: 1;
+    transform: scale(1.04) translate3d(-1px, 1px, 0) rotate(-0.8deg);
+  }
+  48% {
+    transform: scale(1.1) translate3d(2px, -1px, 0) rotate(1deg);
+  }
+  62% {
+    transform: scale(1.17) translate3d(-2.5px, 1.5px, 0) rotate(-1.5deg);
+  }
+  75% {
+    transform: scale(1.23) translate3d(3px, -2px, 0) rotate(1.8deg);
+  }
+  87% {
+    transform: scale(1.28) translate3d(-3px, 1.5px, 0) rotate(-1.6deg);
+  }
+  95% {
+    transform: scale(1.32) translate3d(2px, -1px, 0) rotate(1deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.35) translate3d(0, 0, 0) rotate(0deg);
+  }
+}
+
+@keyframes countdown-go {
+  0% {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  28% {
+    opacity: 1;
+    transform: scale(1.26);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-countdown-tick {
+  animation: countdown-grow-shake 960ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.animate-countdown-go {
+  animation: countdown-go 580ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .garage-spray-effect {
+    animation-duration: 1ms;
+  }
+
+  .animate-countdown-tick {
+    animation: pop-in 200ms ease-out forwards;
+  }
+  .animate-countdown-go {
+    animation: pop-in 200ms ease-out forwards;
+  }
+}
+
