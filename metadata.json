@@ -1,0 +1,6 @@
+{
+  "name": "Apex Deck GP",
+  "description": "A 2D top-down arcade racing game across 5 distinct circuits where players draft ability cards like Fireball, Nitro Boost, Frost Shard, and Shield between rounds, featuring full PC keyboard and Mobile multi-touch controls.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
